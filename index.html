@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief de proyecto digital</title>
+  <meta name="description" content="Cuéntanos sobre tu proyecto de página web, aplicación o software para prepararte una propuesta a tu medida.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-interno">
+      <span class="marca" id="marca">Brief de proyecto</span>
+      <div class="progreso" id="progreso" hidden>
+        <span class="progreso-texto" id="progreso-texto"></span>
+        <div class="progreso-barra" id="progreso-barra" role="progressbar" aria-label="Avance del formulario" aria-valuemin="0" aria-valuemax="100">
+          <span class="progreso-relleno" id="progreso-relleno"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="inicio" class="panel inicio">
+      <p class="etiqueta">Brief de proyecto</p>
+      <h1>Cuéntanos sobre tu proyecto digital</h1>
+      <p class="lead">
+        Este formulario nos ayuda a entender lo que necesitas para crear o mejorar tu página web,
+        aplicación o sistema. Con tus respuestas prepararemos una propuesta a tu medida.
+      </p>
+      <ul class="puntos">
+        <li><strong>Toma de 15 a 20 minutos.</strong></li>
+        <li><strong>Las preguntas se adaptan a tu caso:</strong> solo verás las que aplican.</li>
+        <li><strong>Tu avance se guarda en este navegador:</strong> puedes cerrarlo y continuar después.</li>
+        <li><strong>Si no sabes algo,</strong> marca "No lo sé" o déjalo en blanco. Lo resolvemos juntos.</li>
+      </ul>
+      <p id="borrador" class="aviso" hidden>Tienes un brief sin terminar en este navegador. Puedes continuar donde lo dejaste.</p>
+      <div class="acciones">
+        <button type="button" id="btn-comenzar" class="boton primario grande">Comenzar</button>
+        <button type="button" id="btn-reiniciar" class="boton enlace" hidden>Empezar de nuevo</button>
+      </div>
+    </section>
+
+    <form id="formulario" class="panel" novalidate hidden>
+      <div id="paso"></div>
+      <div class="trampa" aria-hidden="true">
+        <label>No llenes este campo <input type="text" name="_honey" id="trampa" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div id="error-envio" class="error-envio" role="alert" hidden></div>
+      <div class="navegacion">
+        <button type="button" id="btn-anterior" class="boton secundario">Anterior</button>
+        <button type="submit" id="btn-siguiente" class="boton primario">Siguiente</button>
+      </div>
+    </form>
+
+    <section id="gracias" class="panel gracias" tabindex="-1" hidden>
+      <div class="icono-ok" aria-hidden="true">✓</div>
+      <h1 id="gracias-titulo">¡Gracias!</h1>
+      <p>Recibimos tu brief. Lo revisaremos con cuidado y te contactaremos pronto para conversar sobre tu proyecto.</p>
+      <p class="suave">Te enviamos una confirmación a tu correo. Revisa también la carpeta de spam.</p>
+      <a id="gracias-whatsapp" class="boton primario" target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Tus respuestas solo se envían cuando presionas <strong>Enviar brief</strong> al final.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="preguntas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
