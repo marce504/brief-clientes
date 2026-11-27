@@ -66,7 +66,7 @@
   const opcionTexto = (o) => (typeof o === 'string' ? o : o.t);
   const vacio = (v) => v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
   const eligioOtro = (v) => (Array.isArray(v) ? v.includes(OTRO) : v === OTRO);
-  const nombreEmpresa = () => CONFIG.empresa || 'nuestro equipo';
+  const empresa = String(CONFIG.empresa || '').trim();
 
   function opcionesDe(p) {
     const base = p.opciones || [];
@@ -319,7 +319,7 @@
           el(
             'span',
             {},
-            `Autorizo a ${nombreEmpresa()} a usar mis datos personales para contactarme y preparar una propuesta, según su `,
+            `Autorizo ${empresa ? `a ${empresa}` : 'al equipo que recibe este brief'} a usar mis datos personales para contactarme y preparar una propuesta, según su `,
             politica,
             ' y la Ley 1581 de 2012. ',
             el('span', { class: 'obligatorio', 'aria-hidden': 'true', text: '*' }),
@@ -497,7 +497,7 @@
       _captcha: 'false',
       _autoresponse:
         `Hola ${r.nombre}, gracias por enviarnos el brief de tu proyecto. ` +
-        `Lo revisaremos con cuidado y te contactaremos pronto. — ${nombreEmpresa()}`,
+        `Lo revisaremos con cuidado y te contactaremos pronto. — ${empresa || 'El equipo de desarrollo'}`,
       name: r.nombre,
       email: r.email,
     };
@@ -613,9 +613,9 @@
 
   function iniciar() {
     if (CONFIG.colorPrincipal) document.documentElement.style.setProperty('--primario', CONFIG.colorPrincipal);
-    if (CONFIG.empresa) {
-      dom.marca.textContent = CONFIG.empresa;
-      document.title = `Brief de proyecto · ${CONFIG.empresa}`;
+    if (empresa) {
+      dom.marca.textContent = empresa;
+      document.title = `Brief de proyecto · ${empresa}`;
     }
     if (!correoConfigurado()) {
       console.warn('[brief] Falta configurar "correoDestino" en config.js: los envíos no llegarán a ningún correo.');
