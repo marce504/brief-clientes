@@ -527,7 +527,9 @@
     dom.errorEnvio.replaceChildren();
   }
 
-  async function enviar() {
+  // Envío clásico (no ajax): el navegador va a FormSubmit y este lo devuelve a la página con
+  // ?enviado=1. El modo ajax de FormSubmit se quedaba pidiendo activación en cada envío.
+  function enviar() {
     if (estado.enviando) return;
 
     // Campo trampa lleno = robot de spam: se simula el envío sin mandar nada.
@@ -549,30 +551,37 @@
     dom.siguiente.textContent = 'Enviando…';
     ocultarErrorEnvio();
 
-    try {
-      const respuesta = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.correoDestino.trim())}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(construirEnvio()),
-      });
-      const resultado = await respuesta.json().catch(() => ({}));
-      if (!respuesta.ok || String(resultado.success) !== 'true') {
-        throw new Error(resultado.message || `Respuesta ${respuesta.status}`);
-      }
-      borrarBorrador();
-      mostrarGracias();
-    } catch (error) {
-      console.error('No se pudo enviar el brief:', error);
-      mostrarErrorEnvio(
-        'No pudimos enviar tu brief. Revisa tu conexión a internet e inténtalo de nuevo.',
-        'Tus respuestas siguen guardadas en este navegador.' + (error.message ? ` (Detalle: ${error.message})` : ''),
-      );
-      dom.siguiente.textContent = 'Enviar brief';
-    } finally {
+    // El borrador se conserva hasta volver con ?enviado=1: si FormSubmit falla, no se pierde nada.
+    guardarBorrador();
+    const datos = construirEnvio();
+    const regreso = new URL(window.location.href);
+    regreso.search = '?enviado=1';
+    regreso.hash = '';
+    datos._next = regreso.href;
+
+    const envio = el('form', {
+      method: 'POST',
+      action: `https://formsubmit.co/${encodeURIComponent(CONFIG.correoDestino.trim())}`,
+      'accept-charset': 'UTF-8',
+    });
+    envio.hidden = true;
+    Object.entries(datos).forEach(([nombre, valor]) => {
+      const campo = document.createElement('input');
+      campo.type = 'hidden';
+      campo.name = nombre;
+      campo.value = valor == null ? '' : String(valor);
+      envio.append(campo);
+    });
+    document.body.append(envio);
+    envio.submit();
+
+    // Si la página no se va en unos segundos (sin conexión), se permite reintentar.
+    setTimeout(() => {
       estado.enviando = false;
       dom.siguiente.disabled = false;
       dom.anterior.disabled = false;
-    }
+      dom.siguiente.textContent = 'Enviar brief';
+    }, 15000);
   }
 
   function mostrarGracias() {
@@ -622,6 +631,17 @@
     }
 
     const borrador = cargarBorrador();
+
+    // Regreso desde FormSubmit tras un envío exitoso.
+    if (new URLSearchParams(window.location.search).get('enviado') === '1') {
+      if (borrador) estado.r = borrador.r;
+      borrarBorrador();
+      window.history.replaceState(null, '', window.location.pathname);
+      dom.inicio.hidden = true;
+      mostrarGracias();
+      return;
+    }
+
     if (borrador) {
       estado.r = borrador.r;
       estado.seccion = borrador.seccion || SECCIONES[0].id;
