@@ -7,10 +7,10 @@ window.BRIEF_CONFIG = {
   // Si lo dejas vacío, el formulario usa textos neutros ("Brief de proyecto", "nuestro equipo").
   empresa: '',
 
-  // Correo donde llegarán las respuestas.
-  // Después de activar FormSubmit puedes reemplazarlo por el código alias que te envían
-  // (por ejemplo 'a1b2c3d4e5f6...') para que tu correo no quede visible en el código.
-  correoDestino: 'marcela.estrella10@gmail.com',
+  // Destino de las respuestas: código alias de FormSubmit (equivale a tu correo, ya activado).
+  // Se usa en lugar del correo para que tu dirección no quede visible en el código.
+  // Si cambias de correo, escríbelo aquí, envía un brief de prueba y activa el formulario de nuevo.
+  correoDestino: '444b3bdd42428eab600520387b850809',
 
   // Correos adicionales que reciben copia, separados por coma. Déjalo vacío si no aplica.
   correoCopia: '',
